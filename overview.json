@@ -1,0 +1,40 @@
+{
+  "context": "A single greedy forest uses at most three edges on four vertices. If a failure can remove several edges at once, which original records must we keep to reproduce every possible answer? The [four-vertex example](result:sf-gap) needs seven.",
+  "figure": {
+    "title": "Which record enters?",
+    "text": "Fail either color. Watch the intact tree disappear and identify the previously rejected edge that now joins two components. The numbers are original record IDs."
+  },
+  "results": [
+    [
+      "sf-profile",
+      "Classify simultaneous counts by type when each capacity covers the remaining palette."
+    ],
+    [
+      "sf-count",
+      "Sum ranks to recover the largest possible union."
+    ],
+    [
+      "sf-value",
+      "Maximize total value when the payoff depends only on type."
+    ],
+    [
+      "sf-group",
+      "Count the required IDs without printing a realizing list."
+    ],
+    [
+      "sf-boundary",
+      "See why three scans can evaluate an order even when optimizing it is hard."
+    ],
+    [
+      "sf-graphic",
+      "Find the largest forest union for prescribed color class sizes."
+    ],
+    [
+      "sf-snapshot",
+      "Store the changes to one forest after each possible single failure."
+    ]
+  ],
+  "matters": [
+    "The order stays fixed through every failure. To maximize value we first choose independent sets by payoff, then put the selected copies in a different order, by capacity."
+  ]
+}

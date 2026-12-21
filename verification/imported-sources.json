@@ -1,0 +1,25 @@
+{
+  "schema": "shared-failure-bases-imported-sources-v1",
+  "sources": {
+    "node-cover": {
+      "citation": "Karp",
+      "version": "1972 chapter, DOI 10.1007/978-1-4684-2001-2_9",
+      "pinpoint": "Main Theorem, p. 94, problem 5 (Node Cover). Definition 5 on p. 93 defines completeness.",
+      "used": "The decision problem for Vertex Cover is NP-hard.",
+      "conventions": [
+        {
+          "aspect": "Decision threshold",
+          "requirement": "At most the prescribed number of vertices must meet every edge.",
+          "matched": "Subtract the cover budget from the total number of host edges to obtain the lower threshold for the union."
+        },
+        {
+          "aspect": "Graph conventions",
+          "requirement": "Each arc must be incident with a chosen node.",
+          "matched": "Ignore orientation, suppress repeats, force vertices with loops and remove isolates. The remaining nontrivial instance is simple."
+        }
+      ],
+      "read_depth": "Partial. Definitions and Main Theorem list, pp. 93–94.",
+      "sha256": "778c8b3507620a68154bc74b29810e0de6d2c4dd7ee5d24b84c7e7ba61404b81"
+    }
+  }
+}

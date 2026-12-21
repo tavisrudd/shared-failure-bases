@@ -1,0 +1,183 @@
+\ReaderSymbol{sec:model}{H}{Answer union}{Set of record IDs}{Keep a record when some permitted failure makes the scan accept it.}{}{sec:model}
+\ReaderDetail{sec:model}{H}{fact}{Count each ID once, even if it enters several answers.}
+\ReaderUse{sec:profile}{sec:model}{H}
+\ReaderUse{sec:count}{sec:model}{H}
+\ReaderSymbol{sec:model}{A}{First color}{Distinguished label}{Both banks have a vertex of this color.}{}{sec:model}
+\ReaderDetail{sec:model}{A}{fact}{Losing A leaves the plain edge on the two B vertices.}
+\ReaderUse{sec:count}{sec:model}{A}
+\ReaderSymbol{sec:end}{A}{Required label}{Member of the palette}{The higher-value type must carry $A$. Only the coordinate pairing $A$ with the auxiliary label can accommodate it.}{}{sec:end}
+\ReaderSymbol{sec:model}{B}{Second color}{Distinguished label}{This is also the extra label on record 5.}{}{sec:model}
+\ReaderDetail{sec:model}{B}{fact}{Losing B leaves the plain edge on the two A vertices.}
+\ReaderUse{sec:count}{sec:model}{B}
+\ReaderSymbol{sec:end}{B}{Other palette label}{Member of the palette}{Neither type requires $B$. The lower-value type can occupy either coordinate containing $B$.}{}{sec:end}
+\ReaderSymbol{sec:model}{AB}{First crossing pair}{Ordered endpoint colors}{Read from the left bank to the right bank.}{}{sec:model}
+\ReaderDetail{sec:model}{AB}{fact}{Records 1 and 2 have these endpoints.}
+\ReaderSymbol{sec:model}{BA}{Second crossing pair}{Ordered endpoint colors}{The left endpoint has color B and the right one has color A.}{}{sec:model}
+\ReaderDetail{sec:model}{BA}{fact}{Records 3 and 4 have these endpoints.}
+\ReaderSymbol{sec:model}{AA}{Upper pair}{Ordered endpoint colors}{Both endpoints have color A.}{}{sec:model}
+\ReaderDetail{sec:model}{AA}{fact}{Records 5 and 6 differ in their labels.}
+\ReaderSymbol{sec:model}{BB}{Lower pair}{Ordered endpoint colors}{Both endpoints have color B.}{}{sec:model}
+\ReaderDetail{sec:model}{BB}{fact}{Record 7 has only the mandatory color.}
+\ReaderSymbol{sec:profile}{i}{Type index}{Index in the finite catalogue}{Copies of one type have the same vector and mandatory labels.}{}{sec:profile}
+\ReaderDetail{sec:profile}{i}{fact}{Optional labels may differ.}
+\ReaderUse{sec:proof}{sec:profile}{i}
+\ReaderUse{sec:count}{sec:profile}{i}
+\ReaderSymbol{sec:profile}{x_i}{Type vector}{Rational vector}{Each copy contributes this vector to the scan.}{}{sec:profile}
+\ReaderDetail{sec:profile}{x_i}{fact}{The zero vector is never accepted.}
+\ReaderUse{sec:proof}{sec:profile}{x_i}
+\ReaderSymbol{sec:profile}{T_i}{Mandatory labels}{Subset of the palette}{Every copy of the type must carry these labels.}{}{sec:profile}
+\ReaderDetail{sec:profile}{T_i}{fact}{They count towards capacity.}
+\ReaderUse{sec:proof}{sec:profile}{T_i}
+\ReaderSymbol{sec:profile}{D}{Distinguished palette}{Finite label set}{All mandatory labels belong to this palette.}{}{sec:profile}
+\ReaderDetail{sec:profile}{D}{fact}{A copy can also carry labels from outside it.}
+\ReaderUse{sec:end}{sec:profile}{D}
+\ReaderSymbol{sec:profile}{C}{Palette size}{Nonnegative integer}{Count the labels in the distinguished palette.}{}{sec:profile}
+\ReaderDetail{sec:profile}{C}{fact}{After padding this includes unused names.}
+\ReaderSymbol{sec:profile}{q_i}{Total capacity}{Nonnegative integer}{A copy can carry at most this many different labels.}{}{sec:profile}
+\ReaderDetail{sec:profile}{q_i}{fact}{The profile theorem requires this to cover the remaining palette.}
+\ReaderUse{sec:proof}{sec:profile}{q_i}
+\ReaderSymbol{sec:profile}{f}{Failure budget}{Nonnegative integer}{One query may fail up to this many labels.}{}{sec:profile}
+\ReaderDetail{sec:profile}{f}{fact}{The empty failure is permitted.}
+\ReaderUse{sec:proof}{sec:profile}{f}
+\ReaderSymbol{sec:profile}{z}{Profile}{Vector of nonnegative integers}{Count retained records by type.}{}{sec:profile}
+\ReaderDetail{sec:profile}{z}{fact}{All components refer to the same ordered list.}
+\ReaderSymbol{sec:profile}{z_i}{Type multiplicity}{Nonnegative integer}{Count retained records of the specified type.}{}{sec:profile}
+\ReaderDetail{sec:profile}{z_i}{fact}{Copies with different IDs count separately.}
+\ReaderSymbol{sec:profile}{k}{Remaining palette size}{Nonnegative integer}{Subtract the failure budget from the padded palette size.}{}{sec:profile}
+\ReaderDetail{sec:profile}{k}{fact}{This is zero when the original palette fits within the failure budget.}
+\ReaderSymbol{sec:profile}{Q}{Largest capacity}{Nonnegative integer}{Use the largest total capacity as the common degree.}{}{sec:profile}
+\ReaderDetail{sec:profile}{Q}{fact}{If zero, the sole coordinate is empty.}
+\ReaderUse{sec:proof}{sec:profile}{Q}
+\ReaderSymbol{sec:profile}{P}{Coordinate pool}{Finite set of labels}{Combine the distinguished palette and the auxiliary names.}{}{sec:profile}
+\ReaderDetail{sec:profile}{P}{fact}{Its size is the common degree plus the failure budget.}
+\ReaderUse{sec:proof}{sec:profile}{P}
+\ReaderSymbol{sec:profile}{a_j}{Auxiliary label}{Label indexed above the remaining palette size}{Use private labels in the upper bound and actual labels for realization.}{}{sec:profile}
+\ReaderDetail{sec:profile}{a_j}{fact}{Larger indices belong to more tails.}
+\ReaderSymbol{sec:profile}{j}{Auxiliary index}{Integer}{The tail contains the indices above the type capacity.}{}{sec:profile}
+\ReaderDetail{sec:profile}{j}{fact}{No index exceeds the largest capacity.}
+\ReaderSymbol{sec:profile}{S}{Coordinate}{Subset of the pool}{Take as many labels as the largest capacity.}{}{sec:profile}
+\ReaderDetail{sec:profile}{S}{fact}{Its complement witnesses acceptance.}
+\ReaderUse{sec:proof}{sec:profile}{S}
+\ReaderUse{sec:count}{sec:profile}{S}
+\ReaderSymbol{sec:profile}{U_i}{Tail}{Set of auxiliary labels}{Include every auxiliary label above the capacity of this type.}{}{sec:profile}
+\ReaderDetail{sec:profile}{U_i}{fact}{The tails shrink as capacity increases.}
+\ReaderUse{sec:proof}{sec:profile}{U_i}
+\ReaderSymbol{sec:profile}{I_S}{Chosen types}{Independent set}{Choose eligible types with linearly independent vectors in this coordinate.}{}{sec:profile}
+\ReaderDetail{sec:profile}{I_S}{fact}{A type may recur in other coordinates.}
+\ReaderUse{sec:proof}{sec:profile}{I_S}
+\ReaderSymbol{sec:proof}{L_a}{Label form}{Rational linear form}{Use powers of the number assigned to a label as coefficients.}{}{sec:proof}
+\ReaderDetail{sec:proof}{L_a}{fact}{Distinct labels receive distinct rational numbers.}
+\ReaderSymbol{sec:proof}{a}{Label index}{Label}{Index a factor in the polynomial product.}{}{sec:proof}
+\ReaderDetail{sec:proof}{a}{fact}{Only labels in the indicated set enter that product.}
+\ReaderSymbol{sec:proof}{Y}{Padding form}{Rational linear form}{Fill unused capacity with powers of this form.}{}{sec:proof}
+\ReaderDetail{sec:proof}{Y}{fact}{Its number is private and never failed.}
+\ReaderSymbol{sec:proof}{F}{Carried labels}{Finite set}{These are the labels on one actual copy.}{}{sec:proof}
+\ReaderDetail{sec:proof}{F}{fact}{The copy is deleted if any of them fails.}
+\ReaderSymbol{sec:proof}{S'}{Earlier coordinate}{Subset of the pool}{This coordinate supplies an earlier surviving record.}{}{sec:proof}
+\ReaderDetail{sec:proof}{S'}{fact}{Its size equals the target coordinate size.}
+\ReaderSymbol{sec:count}{w_i}{Type value}{Real number}{Every retained ID of this type earns this amount once.}{}{sec:count}
+\ReaderDetail{sec:count}{w_i}{fact}{This payoff is separate from stream priority.}
+\ReaderUse{sec:proof}{sec:model}{H}
+\ReaderSymbol{sec:profile}{a_{k+1}}{First auxiliary label}{Pool label}{The indices start just above the remaining palette size.}{}{sec:profile}
+\ReaderDetail{sec:profile}{a_{k+1}}{restriction}{There are no auxiliary labels if the largest capacity equals the remaining palette size.}
+\ReaderSymbol{sec:profile}{a_Q}{Last auxiliary label}{Pool label}{Its index equals the largest capacity.}{}{sec:profile}
+\ReaderDetail{sec:profile}{a_Q}{restriction}{This label exists only for a nonempty auxiliary range.}
+\ReaderSymbol{sec:count}{a_2}{Second index}{Auxiliary label}{In both examples the remaining palette has size one, so this is the first auxiliary label.}{}{sec:count}
+\ReaderDetail{sec:count}{a_2}{fact}{In the two-type example only the expensive type needs this label in its tail.}
+\ReaderUse{sec:end}{sec:count}{a_2}
+\ReaderSymbol{sec:count}{a_3}{Third index}{Auxiliary label}{In the forest example this is the last auxiliary label.}{}{sec:count}
+\ReaderDetail{sec:count}{a_3}{fact}{Omitting this label excludes both same-color types.}
+\ReaderUse{sec:boundary}{sec:model}{H}
+\ReaderUse{sec:boundary}{sec:profile}{f}
+\ReaderUse{sec:boundary}{sec:profile}{k}
+\ReaderSymbol{sec:boundary}{t}{Decision threshold}{Integer}{Ask whether some common order retains at least this many IDs.}{}{sf-boundary}
+\ReaderDetail{sec:boundary}{t}{fact}{Three pair scans test the threshold for a supplied order in the three-color case.}
+\ReaderSymbol{sec:simple-host}{G}{Vertex Cover input}{Simple graph}{Build the three-color host from its vertex items and edge items.}{}{sf-host-reduction}
+\ReaderDetail{sec:simple-host}{G}{restriction}{It has at least one edge and no isolated vertices.}
+\ReaderSymbol{sec:simple-host}{v}{Vertex index}{Vertex of the input graph}{Index a vertex item and its group.}{}{sf-host-reduction}
+\ReaderSymbol{sec:simple-host}{e}{Edge index}{Edge of the input graph}{Index an edge item.}{}{sf-host-reduction}
+\ReaderSymbol{sec:simple-host}{x_v}{Vertex item}{Set of internal edge occurrences}{These occurrences form one contracted cycle in the pair with the third color.}{}{sf-host-reduction}
+\ReaderDetail{sec:simple-host}{x_v}{fact}{An incidence group contains two of its occurrences.}
+\ReaderSymbol{sec:simple-host}{y_e}{Edge item}{Set of internal edge occurrences}{These occurrences form one contracted cycle in the pair with the third color.}{}{sf-host-reduction}
+\ReaderDetail{sec:simple-host}{y_e}{fact}{A stopping set containing this item also contains both endpoint items.}
+\ReaderSymbol{sec:simple-host}{m}{Host size}{Number of edges}{Count every internal and crossing edge in the constructed host.}{}{sf-host-reduction}
+\ReaderSymbol{sec:simple-host}{\tau(G)}{Vertex cover number}{Nonnegative integer}{Count the fewest vertices that meet all edges of the input graph.}{}{sf-host-reduction}
+\ReaderDetail{sec:simple-host}{\tau(G)}{fact}{This is the minimum number of internal IDs that must be omitted in the host.}
+\ReaderUse{sec:graphic}{sec:model}{H}
+\ReaderUse{sec:graphic}{sec:profile}{f}
+\ReaderUse{sec:graphic}{sec:proof}{L_a}
+\ReaderUse{sec:graphic}{sec:proof}{Y}
+\ReaderSymbol{sec:graphic}{n}{Vertex count}{Positive integer}{Count all vertices before failures.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{C}{Vertex color count}{Positive integer}{Count the nonempty color classes.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{g}{Extra label budget}{Nonnegative integer}{Each edge carries at most this many labels in addition to its endpoint colors.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{c}{Vertex form dimension}{Positive integer}{Take the smaller of the color count and one more than the failure budget.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{j}{Level index}{Nonnegative integer}{This counts earlier neighbor colors in the sharpness construction.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{B_j}{Level multiplicity}{Binomial coefficient}{Count the distinct extra-label sets available after spending part of the failure budget on colors.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{B_0}{First level multiplicity}{Binomial coefficient}{This level uses the full failure budget for extra labels.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{R}{Sharp total bound}{Nonnegative integer}{This is a dimension bound and the number of witnessed edge IDs in the multigraph construction.}{}{sf-graphic}
+\ReaderSymbol{sec:graphic}{V_u}{Vertex form}{Linear form}{Use the label form of the color of vertex $u$.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{P_e}{Extra-label product}{Homogeneous polynomial}{Multiply the extra-label forms of edge $e$ and pad to degree $g$.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{U}{Vertex form span}{Vector space}{Take the linear span of all vertex forms.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{S_g}{Degree space}{Vector space}{Take all homogeneous forms of degree $g$ in the label form variables.}{}{sec:graphic}
+\ReaderUse{sec:graphic-simple}{sec:graphic}{c}
+\ReaderUse{sec:graphic-simple}{sec:graphic}{B_j}
+\ReaderUse{sec:graphic-simple}{sec:graphic}{B_0}
+\ReaderUse{sec:graphic-simple}{sec:graphic}{j}
+\ReaderUse{sec:graphic-simple}{sec:graphic}{g}
+\ReaderSymbol{sec:graphic-simple}{N}{Core size}{Positive integer}{Count the vertices in the large classes at the current recursion level before any outside vertices are appended.}{}{sec:graphic-simple}
+\ReaderUse{sec:graphic-simple}{sec:profile}{f}
+\ReaderSymbol{sec:graphic-simple}{A}{Anchor class}{Vertex color class}{Choose the anchor vertex in this class.}{}{sec:graphic-simple}
+\ReaderSymbol{sec:graphic-simple}{a}{Anchor class size}{Positive integer}{Count the vertices of the anchor class.}{}{sec:graphic-simple}
+\ReaderSymbol{sec:graphic-simple}{B}{Packing size}{Positive integer}{Construct this many edge-disjoint spanning trees.}{}{sec:graphic-simple}
+\ReaderSymbol{sec:snapshot}{T}{Intact forest}{Set of edge IDs}{Run Kruskal on all records in priority order.}{}{sec:snapshot}
+\ReaderUse{sec:forest-implementation}{sec:snapshot}{T}
+\ReaderSymbol{sec:snapshot}{T_x}{Failure forest}{Set of edge IDs}{Run the same scan after deleting edges carrying label $x$.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{L_x}{Loss list}{Subset of the intact forest}{These edges disappear when $x$ fails.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{J_x}{Addition list}{Set of edge IDs}{These edges enter the forest when $x$ fails.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{g}{Extra-label bound}{Nonnegative integer}{Each edge carries at most this many labels in addition to its endpoint colors.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{r}{Intact rank}{Nonnegative integer}{This is the number of edges in $T$.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{t}{Cross-color tree edges}{Nonnegative integer}{Count edges of $T$ whose endpoints have different colors.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{h}{Mixed components}{Nonnegative integer}{Count original connected components with more than one vertex color.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{s}{Additional tree labels}{Nonnegative integer}{Count labels on tree edges after removing the endpoint colors from each support.}{}{sec:snapshot}
+\ReaderSymbol{sec:forest-implementation}{A}{Always-present records}{Edge set}{These survive every failure in the current interval.}{}{sec:forest-implementation}
+\ReaderSymbol{sec:forest-implementation}{V}{Varying records}{Edge set}{These survive some but not all failures in the current interval.}{}{sec:forest-implementation}
+\ReaderSymbol{sec:forest-implementation}{P}{Common forest}{Edge set}{Run Kruskal on the always-present records.}{}{sec:forest-implementation}
+\ReaderSymbol{sec:forest-implementation}{D}{Contracted edges}{Subset of the common forest}{These are selected even when every varying edge is processed first.}{}{sec:forest-implementation}
+\ReaderUse{sec:group}{sec:profile}{D}
+\ReaderUse{sec:group}{sec:profile}{S}
+\ReaderUse{sec:group}{sec:profile}{Q}
+\ReaderUse{sec:group}{sec:profile}{k}
+\ReaderUse{sec:group}{sec:profile}{T_i}
+\ReaderUse{sec:group}{sec:profile}{x_i}
+\ReaderUse{sec:group}{sec:profile}{q_i}
+\ReaderUse{sec:group}{sec:profile}{f}
+\ReaderSymbol{sec:group}{W}{Visible palette}{Subset of distinguished labels}{These are exactly the distinguished labels in the coordinate.}{}{sec:group}
+\ReaderSymbol{sec:group}{s}{Visible size}{Nonnegative integer}{Count the members of the visible palette.}{}{sec:group}
+\ReaderSymbol{sec:group}{h}{Cutoff}{Integer}{Include types whose total capacity reaches this level.}{}{sec:group}
+\ReaderSymbol{sec:group}{r_h(W)}{Eligible rank}{Nonnegative integer}{Take the rank of the vectors whose mandatory labels fit and whose capacity reaches the cutoff.}{}{sec:group}
+\ReaderSymbol{sec:group}{r_{h+1}(W)}{Rank above cutoff}{Nonnegative integer}{Subtract this from the rank at the cutoff to count the independent additions at that capacity.}{}{sec:group}
+\ReaderSymbol{sec:group}{u}{Unused labels}{Nonnegative integer}{Count distinguished labels that occur in no mandatory set.}{}{sec:group}
+\ReaderSymbol{sec:group}{b}{Unused omissions}{Nonnegative integer}{Omit this many unused labels from the coordinate.}{}{sec:group}
+\ReaderSymbol{sec:graphic}{e}{Edge}{Record ID}{Orient this edge to assign signs to its two nonzero blocks.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{u}{Initial vertex}{Vertex}{Index the positive block of the lifted edge. In the summation this ranges over all vertices.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{v}{Terminal vertex}{Vertex}{Index the negative block of the lifted edge.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{V_v}{Terminal form}{Linear form}{Use the color of the terminal vertex for the initial block.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{Z_u}{Polynomial block}{Homogeneous polynomial}{Multiply this block by its own vertex form when applying the kernel map.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic}{i}{Insertion index}{Positive integer}{Number vertices starting at one in the attaining order.}{}{sec:graphic}
+\ReaderSymbol{sec:graphic-simple}{i}{Cycle index}{Nonnegative integer}{Pair consecutive matching offsets to construct one spanning tree.}{}{sec:graphic-simple}
+\ReaderSymbol{sec:graphic-simple}{B_{c-1}}{Last multiplicity}{Binomial coefficient}{Count the spanning trees placed inside the anchor class after the attachments.}{}{sec:graphic-simple}
+\ReaderUse{sec:snapshot}{sec:model}{H}
+\ReaderUse{sec:snapshot}{sec:graphic}{n}
+\ReaderSymbol{sec:snapshot}{G}{Input graph}{Ordered multigraph}{The endpoints and their original colors stay fixed during all queries.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{m}{Record count}{Nonnegative integer}{Count the original edge IDs, including parallel copies.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{x}{Failed label}{Label}{Delete all records containing this label before running the ordered scan.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{a}{Component size}{Positive integer}{Count the vertices in a monochromatic component before its color fails.}{}{sec:snapshot}
+\ReaderSymbol{sec:snapshot}{O}{Asymptotic upper bound}{Order of growth}{The hidden constants may depend on the fixed extra-label bound.}{}{sec:snapshot}
+\ReaderUse{sec:forest-implementation}{sec:snapshot}{g}
+\ReaderUse{sec:forest-implementation}{sec:snapshot}{r}
+\ReaderUse{sec:forest-implementation}{sec:snapshot}{m}
+\ReaderUse{sec:forest-implementation}{sec:snapshot}{L_x}
+\ReaderUse{sec:forest-implementation}{sec:snapshot}{J_x}
+\ReaderUse{sec:forest-implementation}{sec:snapshot}{O}
+\ReaderUse{sec:forest-implementation}{sec:model}{H}
+\ReaderSymbol{sec:forest-implementation}{b}{Support bound}{Integer}{Include up to two endpoint colors in addition to the extra labels.}{}{sec:forest-implementation}

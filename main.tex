@@ -1,0 +1,776 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,amscd,mathtools}
+\usepackage{booktabs,needspace}
+\usepackage{tikz,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfkeywords={greedy bases, matroids, shared failures, spanning forests},pdfauthor={Tavis Rudd},pdftitle={Exact Profiles of Greedy Bases under Shared Failures}}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Example}
+\input{formal-annotations}
+\input{reader-annotations}
+
+\title{Exact Profiles of Greedy Bases under Shared Failures}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Which edges must we keep to reproduce a greedy forest when a single
+failure can disable many edges? We study ordered lists of rational
+vectors with shared failure labels. Each type specifies mandatory
+labels and a capacity for the total number of labels on a copy.
+Subtract the failure budget from the size of the distinguished
+palette, replacing a negative result by zero. Suppose every
+capacity reaches this threshold. We characterize all simultaneous counts
+by type in the union of the surviving greedy bases. Polynomial
+interpolation assigns the selected copies to independent sets, and
+one common order realizes every such assignment. For a fixed failure
+budget, a grouped rank formula computes the maximum count in
+polynomial time. Lowering the minimum capacity by one can make
+optimization NP-hard. Already for three vertex colors and one
+failure, three forest scans evaluate a supplied order, while deciding
+whether some order reaches a prescribed count is NP-complete.
+\end{abstract}
+
+\section{Which records can enter?}\label{sec:model}
+\ReaderFocus{sf-gap}
+Two distant edges can depend on the same power supply. If it fails,
+both disappear before the forest is chosen. Fix a strict order of the
+edge records, breaking ties once. Scan the surviving records in that
+order, accepting an edge whenever it joins two components. To reproduce
+the exact output for every allowed failure we must keep the union $H$
+of all accepted record IDs. We can discard the rest. For any one
+failure, every discarded survivor was rejected, so skipping those
+records leaves the scan unchanged.
+
+\begin{remark}[Seven records on four vertices]\label{sf-gap}\coverage{absent}\ReaderInteractive{forests}
+On each bank of a river there are two vertices, one of color $A$ and
+one of color $B$. Each edge goes from left to right and carries the
+colors of its endpoints and at most one extra label. One label may fail,
+deleting every edge that carries it.
+
+Take two copies of $AB$ followed by two of $BA$, with a different
+private label on each of the four copies. Record 5 is $AA$ with
+extra label $B$. Records 6 and 7 are plain $AA$ and $BB$. Every record enters some answer.
+\end{remark}
+\begin{proof}
+Without
+failure the scan takes records 1, 3 and 5. Failing the private label
+of record 1 or 3 admits its second copy. Failing $B$ leaves only
+record 6, and failing $A$ leaves only record 7. Thus all seven IDs
+belong to $H$.
+\end{proof}
+
+\ReaderFigure{The left and right banks have A above B. The intact tree uses records 1, 3 and 5. With A gone only 7 survives, and with B gone only 6 survives.}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\name in {0/Intact,4.5/{Without A},9/{Without B}}{
+\begin{scope}[xshift=\x cm]
+\node[draw,minimum width=2cm,minimum height=7mm] at (0,1.7) {\name};
+\foreach \y/\col in {0/A,-1.4/B}{
+\node at (-1.45,\y) {\col};
+\node at (1.45,\y) {\col};
+\foreach \s in {-1,1}{\fill (\s,\y) circle (2pt);}
+}
+\end{scope}}
+\draw[black!80,very thick] (-1,0)--(1,0) node[midway,above]{5};
+\draw[black!80,very thick] (-1,0)--(1,-1.4) node[pos=.22,below left]{1};
+\draw[black!80,very thick] (-1,-1.4)--(1,0) node[pos=.78,below right]{3};
+\draw[black!60,very thick] (3.5,-1.4)--(5.5,-1.4) node[midway,above]{7};
+\draw[black!60,very thick] (8,0)--(10,0) node[midway,above]{6};
+\end{tikzpicture}
+\caption{Accepted records in Example~\ref{sf-gap}. Dots mark vertices.
+The crossing is not a vertex. Losing a color removes even the top
+edge of the intact tree, which carries both colors.}\label{fig:forests}
+\end{figure}
+
+How large can $H$ be if we choose the copies, extra labels and order?
+Even eight records cannot all enter on these four pairs of endpoints.
+The obstruction concerns which records can coexist, since each pair
+can supply two records in isolation.
+
+Two choices drive the answer. We can vary the labels on a copy within
+a capacity, but all queries must use the same priority order.
+Theorem~\ref{sf-profile} describes what can be achieved when every
+copy can carry enough labels. Theorem~\ref{sf-boundary} shows how
+one unit less can make the choice of order hard. We then ask how
+much a forest can require when only the color class sizes are fixed,
+and how to store the answers for one given order.
+
+\section{The attainable profiles}\label{sec:profile}
+A catalogue has finitely many types $i$, each with a rational vector
+$x_i$ in a common finite-dimensional space, mandatory labels
+$T_i\subseteq D$ and integer capacity $q_i\ge |T_i|$. The distinguished
+palette $D$ has size $C$. Make any finite ordered list of copies,
+possibly omitting types. A copy of type $i$ has a distinct ID and
+carries a set of at most $q_i$ labels containing $T_i$. Extra labels
+can come from anywhere, including $D$.
+
+Fail any set of at most $f$ labels, where $f$ is a nonnegative integer.
+Delete every copy carrying a failed label. In the remaining list take
+a vector exactly when it increases the rank of the prefix. The union
+$H$ of the answers has profile $z$, where $z_i$ counts its IDs of
+type $i$. An empty catalogue gives only the empty profile.
+
+Assume henceforth that the catalogue is nonempty. If $C<f$, enlarge
+$D$ to size $f$ with unused names and update $C$. Put
+$k=C-f$ and let $Q$ be the largest capacity. Suppose $q_i\ge k$ for every type.
+Form the pool
+\[
+ P=D\cup\{a_{k+1},\ldots,a_Q\}
+\]
+using distinct new labels. A coordinate is a $Q$-element subset $S$
+of $P$. Type $i$ is eligible there if $S$ contains both $T_i$ and
+the tail $U_i=\{a_j:q_i<j\le Q\}$.
+
+\begin{theorem}[Exact profiles]\label{sf-profile}\coverage{absent}\ReaderInteractive{forests}
+In each coordinate $S$ choose independently a set $I_S$ of eligible
+types whose vectors are linearly independent. The attainable profiles
+are exactly the vectors
+\[
+ z_i=|\{S:i\in I_S\}|.
+\]
+One list ordered by nonincreasing capacity realizes all the choices
+simultaneously.
+\end{theorem}
+
+The allocation must respect all types at once. Assigning a feasible
+coordinate to each copy separately could put dependent vectors in
+the same coordinate. A single nonzero determinant supplies a joint
+assignment. Conversely, the tails force earlier surviving records
+into the very coordinate whose independence we need.
+
+Sorkin, Steger and Zenklusen~\cite{SSZ} maximize the union of minimum
+spanning trees of induced subgraphs of a complete graph after a fixed
+number of vertex deletions. Here a label can be shared across distant
+edges and the question specifies the multiplicity of each type.
+The representative families of Fomin et al.~\cite{FLPS} use weights
+to select representatives for a given input. In Corollary~\ref{sf-value}
+the objective instead pays for every distinct selected record across
+the answers, and we choose the input.
+
+\section{From failures to coordinates and back}\label{sec:proof}
+Assign distinct rational numbers to all labels in use. Write $L_a$
+for the linear form in $f+1$ variables whose coefficients are the
+successive powers from zero through $f$ of the number assigned to
+label $a$. Any $f+1$ forms are independent, since a polynomial of
+degree at most $f$ vanishing at their numbers is zero.
+
+\begin{lemma}[Product coordinates]\label{sf-products}\coverage{absent}
+The products $\prod_{a\in S} L_a$ form a basis of the homogeneous
+polynomials of degree $Q$ in these variables.
+\end{lemma}
+\begin{proof}
+For each $S$, evaluate at a nonzero common zero of the $f$ forms indexed
+by $P\setminus S$. They have a one-dimensional common kernel. Every
+other form is nonzero there by independence. This evaluation kills all
+products except the one for $S$. The resulting independent family has
+$\binom{Q+f}{f}$ members, the number of degree-$Q$ monomials by placing
+$f$ separators among $Q$ units.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sf-profile}]
+Fix a list. Choose the auxiliary labels outside its actual labels.
+Let $Y$ be one more form from a fresh number. Lift a copy with label
+set $F$ to the vector polynomial
+\[
+ x_i\,Y^{q_i-|F|}\prod_{a\in F}L_a\prod_{a\in U_i}L_a .
+\]
+Its degree is $Q$. For a query discard absent labels and pad to $f$
+failures with fresh numbers avoiding all forms in the lift. Evaluation
+at a nonzero common zero of the failed forms sends every deleted column
+to zero and each survivor to a nonzero multiple of its vector.
+
+If a lifted column lies in the span of its predecessors, evaluation
+therefore prevents its selection whenever it survives. Every ID in
+$H$ increases lifted rank at its position. The lifted columns of $H$
+are consequently independent, even though their witnessing queries
+may differ.
+
+Write the columns in the basis of Lemma~\ref{sf-products}. The
+component at $S$ is a multiple of $x_i$ and vanishes unless
+$T_i\cup U_i\subseteq S$, by the evaluation in the lemma. Choose a
+nonzero square minor using all these columns. Expand it by multilinearity
+in the columns, choosing one coordinate component of each. Some term
+survives. The chosen vectors in each coordinate must be independent,
+since a dependence there would make this term zero. This assigns the
+whole profile as required.
+
+Conversely, use the auxiliary names as actual labels that can fail.
+For $i\in I_S$ make a copy carrying $S\setminus U_i$. It carries
+$q_i$ labels including $T_i$. Order the copies by nonincreasing capacity
+with arbitrary tie breaking. To witness this copy fail $P\setminus S$.
+An earlier survivor from $S'$ carries only labels in $S$. Its tail
+lies inside $U_i$ by the order. Putting back that tail gives
+$S'\subseteq S$, hence $S'=S$ by size. Independence in $I_S$ now
+forces acceptance. Every copy has its witness.
+\proves{sf-profile}\uses{sf-products}
+\end{proof}
+
+\section{Counts and values}\label{sec:count}
+\begin{corollary}[Maximum number of IDs]\label{sf-count}\coverage{absent}\ReaderInteractive{forests}
+The maximum size of $H$ is the sum over $S$ of the ranks of the
+eligible vectors.
+\end{corollary}
+\begin{proof}
+Each coordinate contributes at most its rank. Choose a basis in
+each and apply Theorem~\ref{sf-profile}.
+\uses{sf-profile}
+\end{proof}
+
+Apply Corollary~\ref{sf-count} to Example~\ref{sf-gap}. Represent an
+edge by its signed incidence vector. A cycle gives a signed relation,
+whereas a forest is independent by removing leaves. The two crossing
+types have capacity three and each same-color type has capacity two.
+There are four coordinates, obtained by omitting one of $A,B,a_2,a_3$.
+Omitting a color leaves one pair, of rank one. Omitting $a_2$ admits
+all four pairs, of rank three. Omitting $a_3$ admits only the two
+crossing pairs, of rank two. Thus the exact maximum is $1+1+3+2=7$.
+
+\begin{corollary}[Value by type]\label{sf-value}\coverage{absent}
+Give each retained ID of type $i$ value $w_i$. The maximum total
+value is attained by scanning positive-value eligible types in decreasing
+value order within each coordinate, taking each rank increase.
+\end{corollary}
+\begin{proof}
+At every positive value threshold the scan has selected a basis of
+the types meeting that threshold. No independent set can contain
+more such types. Multiplying the counts by the gaps between successive
+thresholds, ending at zero, and summing gives total positive value.
+Nonpositive types can be omitted. Realize these choices by
+Theorem~\ref{sf-profile}, using capacity to order the list.
+\uses{sf-profile}
+\end{proof}
+
+\section{Evaluating the count without listing the copies}\label{sec:group}
+A single type with no mandatory labels can have more witnesses than
+we can afford to print. We group coordinates by the distinguished
+labels they contain. For $W\subseteq D$ write $s=|W|$ and set
+\[
+ r_h(W)=\operatorname{rank}\{x_i:T_i\subseteq W,\ q_i\ge h\}.
+\]
+
+\begin{proposition}[Grouped rank formula]\label{sf-group}\coverage{absent}
+Under the assumptions of Theorem~\ref{sf-profile} the maximum number
+of IDs is
+\[
+ \sum_{\substack{W\subseteq D\\s=|W|\ge k}}
+ \ \sum_{h=s}^{Q}\binom{h-k}{s-k}
+ \bigl(r_h(W)-r_{h+1}(W)\bigr).
+\]
+For fixed $f$ one can compute this integer in polynomial time even
+when capacities and the palette size are given in binary.
+\end{proposition}
+\begin{proof}
+Consider coordinates $S$ with $S\cap D=W$. They require $Q-s$
+auxiliary labels, so $k\le s\le Q$. A type whose mandatory labels
+lie in $W$ is eligible precisely when its capacity reaches the largest
+index of an omitted auxiliary label, with threshold $k$ if none is
+omitted. There are $s-k$ omissions. To have threshold at most $h$
+all omissions must come from the first $h-k$ auxiliary labels.
+This gives $\binom{h-k}{s-k}$ coordinates for $s\le h\le Q$,
+including the case $s=k=0$. A rank increase gained by lowering the
+capacity cutoff to $h$ counts once in each of these coordinates.
+Summing the increments gives Corollary~\ref{sf-count} in the stated form.
+
+For each $W$, scan the qualifying types in decreasing capacity down
+to $s$. Each independent addition at capacity $h$ earns the displayed
+binomial coefficient. There is no need to visit intermediate capacities.
+At most $f$ distinguished labels are omitted. Enumerate which of the
+explicitly named mandatory labels to omit and how many other labels
+to omit. If $u$ labels occur in no mandatory set and $b$ of them are
+omitted, the same scan counts $\binom{u}{b}$ times. Skip $s>Q$.
+Both lower binomial indices are at most $f$, so exact rational rank
+and integer arithmetic take polynomial time. This evaluates the
+count without producing an attaining list.
+\uses{sf-count}
+\end{proof}
+
+For a fixed ordered stream there is also a reason to keep the lifted
+basis itself. Split the records into batches. Within each batch keep
+only the columns that increase lifted rank, using common label forms
+and the original priorities. Every discarded column is spanned by
+earlier retained columns even after the batches are interleaved.
+Thus merging the reduced batches and scanning again preserves every
+prefix span. Evaluation recovers the same greedy answers for every
+query. The determinant argument bounds the number of retained IDs
+by the same sum. Storing the lifted coordinates can cost much more.
+
+\section{The common-order boundary}\label{sec:boundary}
+\ReaderFocus{sf-boundary}
+We now drop the capacity condition. For a colored graph, take the mandatory labels of an edge to be
+its distinct endpoint colors and set its capacity equal to their
+number. Call an edge crossing if its endpoint colors differ, and
+internal otherwise. Use one record per edge for now. With $f+2$
+colors and at most $f$ failures, each pair of colors supplies a
+legal query. These pair queries suffice to compute the answer union.
+
+\begin{proposition}[Pair scans and crossing priority]\label{sf-pair-scans}\coverage{absent}
+For any supplied order, $H$ is the union of the Kruskal forests
+on the graphs induced by pairs of colors. Some maximizing order
+puts every crossing edge before every internal edge.
+\end{proposition}
+\begin{proof}
+Each pair query fails the other $f$ colors. Conversely, if a
+query accepts an edge, choose a pair of surviving colors containing
+its endpoint colors. Restricting the earlier surviving graph to
+this pair cannot connect the endpoints, so the pair scan also
+accepts the edge.
+
+Swap a crossing edge forward past an adjacent internal edge.
+Only the scan on its own pair can change. The two consecutive
+edges together leave the same components in either order, so
+later decisions agree. The only possible change replaces the
+internal edge by the crossing edge, when either can join the
+same two components and the first does so. The gained crossing
+edge occurs in no other scan, while the union loses at most one
+ID. Repeating the swap proves the priority claim.
+\end{proof}
+
+With crossing priority, each pair contributes its full crossing
+rank. For testing its internal edges, contract the crossing edges
+of the pair. Keep parallel edges as distinct IDs and keep loops,
+which cannot be accepted. A bridge is an edge whose deletion
+increases the number of components.
+
+\begin{lemma}[Bridge criterion]\label{sf-bridges}\coverage{absent}
+A set of internal edges can be contained in $H$ in a
+crossing-first order exactly when every nonempty subset has a
+bridge in at least one contracted pair graph restricted to that
+subset. In each pair only edges visible there are tested.
+\end{lemma}
+\begin{proof}
+For necessity, take the last edge of the subset in the common order.
+In a pair that selects it, the other visible edges of the subset
+cannot connect its endpoints. It is therefore a bridge there.
+For sufficiency, reserve such a bridge as the last edge of the
+current subset and repeat after removing it.
+When an edge is scanned, its predecessors in the subset cannot
+connect its endpoints in the witnessing pair. Put the excluded
+internal edges after the chosen set.
+\uses{sf-pair-scans}
+\end{proof}
+
+Call a nonempty set of internal edges a \emph{stopping set} if it
+has no bridge in any of the restricted pair graphs. Maximizing
+the internal IDs is equivalent to deleting a minimum number of
+IDs that meet all stopping sets. The bridge criterion gives an
+order retaining the complement of such a deletion. Conversely
+the omitted internal IDs of any crossing-first order meet all
+stopping sets.
+
+\begin{theorem}[Common-order hardness]\label{sf-boundary}\coverage{absent}\ReaderCites{Karp}
+For simple graphs with three vertex colors and one failure,
+three Kruskal scans compute $H$ in any supplied order.
+Deciding whether some order has at least $t$ IDs in $H$
+is NP-complete. For every fixed $f\ge1$ and $k\ge2$,
+maximizing $|H|$ over realizations of a rational vector catalogue
+with $f+k$ distinguished labels and minimum capacity $k-1$
+is NP-hard, even when every type has capacity equal to its
+number of mandatory labels.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{sf-pair-scans} gives the three scans and a
+polynomial verifier for an order. The construction in Appendix~\ref{sec:simple-host}
+reduces Vertex Cover~\cite{Karp} to maximizing the union on a
+simple three-color host. Karp calls the source problem Node Cover.
+Ignore directions and repeated edges. A loop forces its vertex,
+so remove that vertex and lower the budget by one. Discard isolated
+vertices and decide trivial budgets or edgeless instances directly.
+By Proposition~\ref{sf-host-reduction}, subtracting the cover budget
+from the host edge count gives the required target.
+\imports{node-cover}
+
+For larger $f$, add $f-1$ colors to that host, whose internal edges have disjoint endpoints. For each added
+color and each internal edge, attach a new vertex of that color
+to both endpoints of the edge. In the pair with the internal
+color, these new crossing edges form disjoint two-edge stars.
+Their contraction turns each internal edge into a loop. The
+other new pairs are empty. Thus the added crossing edges all
+enter with crossing priority, and the stopping sets are unchanged.
+The optimum increases by exactly the number of added crossing
+edges.
+
+For $k>2$, add $k-2$ common mandatory labels to every edge
+and increase each capacity by the same amount. Failing any
+common label gives the empty answer. Queries avoiding these
+labels give exactly the answers before padding. The new
+palette has size $f+k$, and internal edges have capacity
+$k-1$. Represent each edge by its signed incidence vector.
+Every type is saturated, so later copies of the same type
+survive exactly when the first does and cannot increase rank.
+An ordered sublist of types can be extended by appending all
+missing types without losing any previously selected IDs.
+The graph optimum therefore equals the catalogue optimum.
+\uses{sf-pair-scans,sf-bridges,sf-host-reduction}
+\end{proof}
+
+\section{A sharp bound for colored forests}\label{sec:graphic}
+\ReaderFocus{sf-graphic}
+Let a loopless undirected graph have $n\ge 1$ vertices in $C$ nonempty
+color classes. Each edge carries at most $g$ labels in addition to its
+endpoint colors, where $g$ is a nonnegative integer. These extra labels
+may themselves be vertex colors. Failing a label deletes its vertices,
+all edges incident to them and every edge carrying that label. Each
+query fails at most $f$ labels. Kruskal uses one fixed strict order,
+which can be realized by distinct edge weights.
+
+An endpoint pair is a catalogue type whose capacity is $g$ plus the
+number of its distinct endpoint colors. When $C-f>g+2$, even the
+largest such capacity lies below the hypothesis of
+Theorem~\ref{sf-profile}. We can still bound the total by using the
+incidence structure of the edge vectors. For sharpness we prescribe
+only the vertex classes and allow the endpoint pairs and extra labels
+to vary. A fixed catalogue of pairs poses a more constrained problem.
+
+Put $c=\min(C,f+1)$ and $B_j=\binom{f-j+g}{g}$ for $0\le j<c$.
+
+\begin{theorem}[Mixed label failures]\label{sf-graphic}\coverage{absent}
+The union $H$ of the surviving Kruskal forests satisfies
+\[
+ |H|\le R,\qquad R=\sum_{j=0}^{c-1}(n-1-j)B_j.
+\]
+For any prescribed positive vertex class sizes, equality is attainable
+using parallel edges and a freely chosen extra label palette.
+\end{theorem}
+
+\begin{proof}
+Use the forms $L_a$ from Section~\ref{sec:proof}, including the private
+padding form $Y$. Write $V_u$ for the form of the color of vertex $u$.
+For each edge $e$ take the product $P_e$ of its extra-label forms,
+padded to degree $g$ with $Y$. Orient $e$ from $u$ to $v$. Lift it to
+a column with $n$ polynomial blocks, zero except for $V_vP_e$ at $u$
+and $-V_uP_e$ at $v$.
+
+For a failure set, evaluate at a nonzero common zero of the failed forms,
+padding to $f$ with fresh names as in the profile proof. After
+evaluation multiply each block by the evaluated form of its own
+vertex. The resulting column is the signed incidence vector of the
+edge times the evaluated product $V_uV_vP_e$. This is zero for a
+deleted edge and a nonzero multiple of the incidence vector for a
+survivor. Every ID accepted by Kruskal in some query therefore
+increases the lifted rank at its position. In particular the columns
+indexed by $H$ are independent.
+
+Let $U$ be the span of the vertex forms, of dimension $c$ by
+Vandermonde independence, and let $S_g$ be the space of homogeneous
+polynomials of degree $g$. All columns lie in the kernel of
+\[
+ (US_g)^n\longrightarrow U^2S_g,\qquad
+ (Z_u)_{u}\longmapsto \sum_u V_u Z_u .
+\]
+Here the products of spaces denote linear spans of products. The map
+is onto because the vertex forms span $U$. To count the dimensions,
+choose a basis of linear forms whose first $c$ members span $U$ and
+number the variables from zero. Sort each monomial's variable indices
+in nondecreasing order, with repetitions. In $US_g$ the first index
+is some $j<c$, and the remaining $g$ indices range from $j$ to $f$,
+giving $B_j$ choices. In $U^2S_g$ the second index is some $j<c$.
+There are then $j+1$ choices for the first and $B_j$ for the rest.
+The kernel consequently has dimension
+$\sum_{j=0}^{c-1}(n-j-1)B_j=R$.
+
+For equality, order the vertices with one of each color first.
+For vertex $i$, numbered from one, list one earlier neighbor per
+available color, putting its own color last if present. Use the
+first $\min(i-1,c)$ neighbors. For the neighbor at index $j$,
+numbered from zero, put one edge for each $g$-subset of a palette
+of $f-j+g$ extra labels disjoint from the vertex colors. Order the
+edges by $i$, then by $j$, and break remaining ties arbitrarily.
+
+For a particular copy, fail the $j$ earlier neighbor colors and
+the complement of its label set within its palette. Neither endpoint
+color fails, and the complement removes every other copy of that pair.
+The later endpoint is isolated just before the target edge, so the
+edge enters. For each $j$ there are $n-1-j$ choices of the later
+endpoint. This gives exactly $R$ witnessed IDs.
+\end{proof}
+
+When $g=0$ the construction already gives a simple graph. For
+$g>0$, a sufficient condition for simple-graph equality is that the
+$c$ largest classes each have size at least
+$\max\{2B_0,1+(c-1)(2B_0-1)\}$. The construction in
+Section~\ref{sec:graphic-simple} replaces the parallel batches by
+edge-disjoint spanning trees and attachments to distinct neighbors.
+
+The four vertices of Example~\ref{sf-gap} show why the endpoint
+catalogue matters. The lift just used can have rank eight on those
+four pairs. Give each pair two copies with distinct extra labels.
+The two extra forms span the linear forms in two variables. Multiply
+each block by its own vertex form, an injective polynomial operation.
+Using the forms of the two colors as variables, the two pure cubes
+each support one same-color pair. Each mixed cubic monomial supports
+both crossing pairs and one same-color pair, a tree of rank three.
+These four independent blocks give $1+1+3+3=8$. The profile lift
+counts a repeated endpoint color only once. Its rank bound of seven
+is attained by the actual answers.
+
+\section{One-failure forest snapshots}\label{sec:snapshot}
+\ReaderFocus{sf-snapshot}
+Let $G$ have $n$ vertices and $m$ edge records in a strict priority order.
+Each vertex has a color and each edge has at most $g$ additional labels.
+Its support consists of its original endpoint colors and its additional
+labels. Failing one label deletes all edges whose support contains it;
+deleted vertices may be left isolated. The union $H$ includes the intact answer and every answer after one failure.
+Let $T$ be the intact Kruskal forest,
+$r=|T|$, and $T_x$ the forest after failure of $x$. Write
+$L_x=T\setminus T_x$ and $J_x=T_x\setminus T$.
+
+\begin{theorem}[One-failure snapshot]\label{sf-snapshot}\coverage{absent}
+For fixed $g$, a comparison RAM with word-sized IDs and labels and
+comparable weights can construct $H$ and the change
+lists in $O(n+m\log(2+m))$ time plus $O(m\log(2+m))$ disjoint-set operations, using
+$O(n+m)$ words in all. The
+completed snapshot takes $O(n)$ words. After binary search for $x$, the
+changes take $O(1+|L_x|+|J_x|)$ time to report, and the full forest takes
+$O(1+|T_x|)$ time, excluding isolated vertices.
+\end{theorem}
+\begin{proof}
+The construction and its accounting appear in Appendix~\ref{sec:forest-implementation}.
+A surviving edge of $T$ is still accepted. Deletion cannot create an
+earlier path between its endpoints. Thus $L_x$ consists precisely of the
+edges of $T$ carrying $x$. If $x$ occurs on no edge of $T$, the whole
+forest stays selected and no other edge can enter.
+
+Let $t$ count edges of $T$ whose endpoint colors differ, $h$ count
+original connected components with multiple vertex colors, and $s$ count
+additional labels on tree edges after excluding their endpoint colors.
+Then $\sum_x |L_x|=r+t+s$. Also
+$|J_x|=|L_x|-(r-|T_x|)$. A monochromatic component of size $a$ loses
+$a-1$ units of rank when its color fails. In a mixed component, failing
+any color loses at least the size of its color class, since a vertex of
+another color remains. Summing gives $\sum_x(r-|T_x|)\ge r+h$ and hence
+$\sum_x|J_x|\le t+s-h$. The total change-list size is therefore $O(n)$
+for fixed $g$. Store the nonempty runs of $T$ between losses and merge
+them with $J_x$ in priority order. There are at most $1+|L_x|$ runs to store for this key.
+Each nonempty run contributes at least one output edge. An absent
+key uses all of $T$.
+\end{proof}
+
+\section{Conclusion}\label{sec:end}
+Equal totals can conceal different constraints. Take two parallel
+nonzero types with $D=\{A,B\}$ and one failure. The first requires
+$A$, has capacity one and earns three. The second has no mandatory
+labels, has capacity two and earns one. Only $\{A,a_2\}$ admits the
+first type. The second fits there and in $\{A,B\}$ and $\{B,a_2\}$.
+Three cheap copies earn three. Replacing one by the expensive type
+raises the value to five, but no second replacement is possible.
+The coordinate that limits the expensive type is invisible in the
+maximum count alone.
+
+The seven records on four vertices and the three-color reduction
+both depend on earlier edges. With enough capacity, the tail of
+a copy confines earlier survivors to one independent set. Without
+that freedom, an edge must find a pair in which the earlier edges
+leave it a bridge. The resulting obstruction involves several
+forests even when testing any given order takes only three scans.
+
+
+\appendix
+\section{The simple host}\label{sec:simple-host}
+\ReaderPartOf{sf-boundary}
+\ReaderFocus{sf-host-reduction}
+
+\begin{proposition}[Vertex Cover reduction]\label{sf-host-reduction}\coverage{absent}
+From a simple graph $G$ with at least one edge and no isolated
+vertices one can construct a simple three-color host in linear
+time. If the host has $m$ edges and $\tau(G)$ is the vertex
+cover number of $G$, its optimum under one color failure is
+$m-\tau(G)$.
+\end{proposition}
+
+\begin{proof}
+Make an item $x_v$ for each vertex $v$ and an item $y_e$
+for each edge $e$ of $G$. Give each vertex a group containing
+one occurrence of its vertex item and one occurrence of each
+incident edge item. Give each incidence a second group, containing
+one occurrence of its edge item and two occurrences of its vertex
+item. Every occurrence belongs to one group. Each becomes a separate
+internal edge on two private vertices of the first color, with its
+ends designated left and right.
+
+For each group, add two vertices of the second color. Join the
+first to every left endpoint of the group and the second to every
+right endpoint. For each item, put its occurrences in cyclic order.
+For each occurrence add a fresh vertex of the third color and join
+it to the right endpoint of that occurrence and the left endpoint
+of the next. The last links to the first. All crossing edges have
+distinct endpoint pairs, and the private internal edges also have
+distinct endpoints. The groups and the host have size linear in
+the number of vertices and incidences of $G$.
+
+The two crossing graphs on pairs containing the first color are
+unions of disjoint stars, whose edges all enter with crossing
+priority. The pair of the other two colors has no edges.
+Contraction in the pair with the second color gives one parallel
+class per group. Contraction in the pair with the third color
+gives one cycle per item. Each vertex item has one occurrence
+plus two per incidence and each edge item has four occurrences,
+so every cycle here has length at least three. A proper nonempty
+subset of a cycle has a bridge. A subset of a parallel class has
+a bridge exactly when it contains one edge. Consequently a
+stopping set consists of whole items and meets no group in
+exactly one occurrence.
+
+If an edge item belongs to a stopping set, both endpoint items
+belong to it, since each incidence group contributes one edge
+occurrence and two vertex occurrences when both are present.
+Conversely, any vertex item in a stopping set must have an
+incident edge item there, by its vertex group. These conditions
+suffice for all group tests. The stopping sets are therefore the
+nonempty edge subsets of $G$ together with precisely their
+endpoint items, interpreted as sets of occurrences.
+
+Meeting the stopping sets for single edges meets them all.
+A vertex cover gives such a hitting set by taking one occurrence
+of each of its vertex items. In the reverse direction, replace
+each hit on a vertex item by its vertex and each hit on an edge
+item by either endpoint. After deduplication this gives a vertex
+cover of size at most the number of hits. The minimum deletion
+size is thus $\tau(G)$. All crossing edges enter and the bridge
+criterion gives the stated optimum.
+\uses{sf-pair-scans,sf-bridges}
+\end{proof}
+
+\section{Simple graphs with large color classes}\label{sec:graphic-simple}
+\ReaderPartOf{sf-graphic}
+For the simple-graph construction promised after
+Theorem~\ref{sf-graphic}, two elementary packings suffice. A complete
+graph on at least $2B$ vertices has $B$ edge-disjoint spanning trees.
+Pair $2B$ vertices. The tree indexed by a pair uses that pair edge
+and a perfect matching from that pair to each other pair. Between
+two pairs, use complementary matchings for the two trees. Attach each
+extra vertex as a leaf using a different original neighbor in each
+tree. In a complete bipartite graph with both parts of size at least
+$2B$, use cyclic matchings on $2B$ vertices from each side.
+For $0\le i<B$, consecutive offsets $2i$ and $2i+1$ form a Hamilton cycle since two steps advance one position on the first side. Delete
+one edge per cycle and attach extra vertices as leaves using distinct
+opposite neighbors across trees.
+
+Work first with the $c$ large classes. If there is only one class,
+take $B_0$ edge-disjoint spanning trees. Give each tree its own
+$g$-subset of a common palette of $f+g$ extra labels. Failing the
+complement leaves that tree. Throughout the construction, extra
+labels are disjoint from all vertex colors.
+
+For $c>1$, select a class $A$ of size $a$ and an anchor in it.
+Partition the rest of $A$ into $c-1$ chunks of size at least
+$2B_0-1$, one per other class. On each chunk plus the anchor and
+its partner class, use the bipartite packing. Glue corresponding
+trees at the anchor, giving $B_0$ spanning trees on the whole core.
+Give them labels as in the single-class case, so each edge has its
+witness before any further edges are scanned.
+
+For each nonanchor vertex in $A$, order the $c-1$ other classes
+starting with its designated partner. At index $j=1,\ldots,c-2$,
+attach the vertex to $B_j$ distinct neighbors of that class. Label
+these edges by the $g$-subsets of a palette of size $f-j+g$.
+Scan these batches in increasing index for each vertex.
+Fail the earlier partner colors and the complement of a desired
+edge's extra labels. The vertex has no other surviving earlier
+incident edge, so Kruskal takes the desired one. Next place
+$B_{c-1}$ edge-disjoint spanning trees inside $A$, labeling them by
+the $g$-subsets of a palette of size $f-(c-1)+g$. Fail all other
+core colors and the complement of the chosen tree's label set to
+witness its edges.
+
+Recurse on the $c-1$ remaining classes with budget $f-1$.
+Add the color of $A$ to each recursive failure to delete all
+earlier edges. The class-size condition decreases under recursion
+and the recursive coefficient at index $j-1$ is $B_j$.
+For a core of size $N$ the first packing contributes $(N-1)B_0$.
+Each index $j=1,\ldots,c-1$ receives $(a-1)B_j$ from the
+attachments or the packing inside $A$, and $(N-a-j)B_j$ from
+recursion, totaling $(N-1-j)B_j$.
+
+If there are vertices outside the core, then $c=f+1$. Append
+them one at a time. At index $j=0,\ldots,f$, attach the new vertex
+to $B_j$ distinct vertices of the $j$th core class, with the
+$g$-subsets of a palette of size $f-j+g$ as labels. Fail the
+earlier core colors and the complement of the desired label set.
+This isolates the new vertex before the desired edge. Each
+appended vertex contributes exactly the increase in the bound.
+
+\section{Constructing the change lists}\label{sec:forest-implementation}
+\ReaderPartOf{sf-snapshot}\ReaderCites{Eppstein}
+The reduction and contraction method follows Eppstein's offline minimum
+spanning tree algorithm~\cite{Eppstein}. The following accounting treats shared labels
+and retains original IDs. Set $b=g+2$. First compute the intact forest by a sorted scan. Sort the at most $br$ labels on
+$T$ and index them as leaves of a balanced binary subdivision. If there
+are none, return $T$. Reuse the sorted records and map relevant
+support labels to leaf indices. The original support remains fixed even
+after endpoints are contracted.
+
+At a node, the records arrive in priority order on a contracted graph.
+Discard loops and records absent throughout the node's leaf interval.
+Partition the rest into $A$, present at every leaf, and $V$, varying
+within the interval. Compute $P$, the Kruskal forest of $A$. Discard
+$A\setminus P$. Every such edge has an earlier path of always-present
+edges. Process all of $V$ first, then $P$ in priority order, and let
+$D$ be the accepted edges of $P$. Emit each edge of $D$ for the entire
+interval, contract $D$, and pass $V$ and $P\setminus D$ to both children
+in their original relative order. At a leaf, $V$ is empty and all selected
+edges are emitted.
+
+Every edge of $D$ is selected at every leaf. Even after all of $V$ and
+the earlier edges of $P$ have been processed, its endpoints are distinct.
+For a fixed leaf, move the edges of $D$ to the front. All selected edges
+still pass, because they form a forest. Each rejected edge retains its
+earlier selected path. Processing $D$ first is exactly contraction, so
+the invariant holds down to the leaves. The argument allows disconnected
+graphs and parallel edges.
+
+Graphic rank gives
+\[
+ |P\setminus D|=\operatorname{rank}(A)+\operatorname{rank}(V)
+ -\operatorname{rank}(A\cup V)\le |V|.
+\]
+At a fixed depth an occurrence in $V$ has a blocker in its interval.
+Disjoint intervals therefore give at most $bm$ such occurrences in total.
+The next level receives at most $4bm$ records. Stable filtering preserves
+priority without further sorts. Retain only two levels, resetting
+node-local disjoint sets on touched endpoints. There are $O(br)$ nodes
+and $O(\log(2+br))$ levels. With fixed $g$, sorting, support lookup and
+these disjoint-set operations give the stated time and space bounds. With union by size, depths are logarithmic since every
+increase at least doubles the containing set. This gives an elementary
+logarithmic cost per operation. Faster disjoint sets may be used.
+
+Scan tree supports to form $L_x$. For each emitted non-tree edge, append
+its ID to $J_x$ at every leaf in its emitted interval. It is emitted at
+most once on any root-to-leaf path. The rank-loss bound in the theorem's
+proof makes the total expansion linear for fixed $g$. Sort each list by
+original priority, compact references to $H$, and free the input and
+working storage.
+
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{Eppstein} D. Eppstein.
+\href{https://ics.uci.edu/~eppstein/pubs/Epp-TR-92-04.pdf}{Offline algorithms for dynamic minimum spanning tree problems}.
+Technical Report 92-04, University of California, Irvine, 1992.
+\bibitem{FLPS} F. V. Fomin, D. Lokshtanov, F. Panolan and S. Saurabh.
+Efficient computation of representative sets with applications in parameterized and exact algorithms.
+\href{https://arxiv.org/abs/1304.4626v4}{arXiv:1304.4626v4}.
+\bibitem{Karp} R. M. Karp.
+\href{https://doi.org/10.1007/978-1-4684-2001-2_9}{Reducibility among combinatorial problems}.
+In \emph{Complexity of Computer Computations}, 1972, pp.~85--103.
+\bibitem{SSZ} G. B. Sorkin, A. Steger and R. Zenklusen.
+A tight bound on the collection of edges in MSTs of induced subgraphs.
+\href{https://arxiv.org/abs/0705.2439v1}{arXiv:0705.2439v1}.
+\end{thebibliography}
+\end{document}

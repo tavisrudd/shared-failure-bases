@@ -1,0 +1,8 @@
+{
+ "forests":{"figure":"fig:forests","states":[
+ {"label":"Intact","pieces":[[0,0,32,100,34]],"text":"Records 1 and 3 give two components. Record 5 joins them. The crossing is not a vertex."},
+ {"label":"Lose A","pieces":[[34,0,32,100]],"text":"Records 1 through 6 all carry A. The two B vertices are joined by record 7."},
+ {"label":"Lose B","pieces":[[68,0,32,100,34]],"text":"Record 5 has two A endpoints but carries B as an extra label. Record 6 takes its place."},
+ {"label":"Compare","text":"The three scans use five IDs. Failing the private label of 1 or 3 brings in record 2 or 4, giving seven IDs in all."}
+ ]}
+}

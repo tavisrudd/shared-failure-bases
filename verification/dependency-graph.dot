@@ -1,0 +1,28 @@
+digraph manuscript {
+  rankdir=BT;
+  node [shape=box, style=filled];
+  "sf-boundary" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-bridges" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-count" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-gap" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-graphic" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-group" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-host-reduction" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-pair-scans" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-products" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-profile" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-snapshot" [fillcolor="#ffffff", tooltip="absent"];
+  "sf-value" [fillcolor="#ffffff", tooltip="absent"];
+  "node-cover" [shape=note, fillcolor="#eeeeee"];
+  "node-cover" -> "sf-boundary" [style=dotted];
+  "sf-bridges" -> "sf-boundary" [style=solid];
+  "sf-bridges" -> "sf-host-reduction" [style=solid];
+  "sf-count" -> "sf-group" [style=solid];
+  "sf-host-reduction" -> "sf-boundary" [style=solid];
+  "sf-pair-scans" -> "sf-boundary" [style=solid];
+  "sf-pair-scans" -> "sf-bridges" [style=solid];
+  "sf-pair-scans" -> "sf-host-reduction" [style=solid];
+  "sf-products" -> "sf-profile" [style=solid];
+  "sf-profile" -> "sf-count" [style=solid];
+  "sf-profile" -> "sf-value" [style=solid];
+}

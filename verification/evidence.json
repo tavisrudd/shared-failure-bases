@@ -1,0 +1,5 @@
+{
+  "schema": "shared-failure-bases-evidence-v1",
+  "note": "All statements are proved analytically. No proof relies on a computational result.",
+  "evidence": {}
+}
