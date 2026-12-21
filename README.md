@@ -1,5 +1,7 @@
 # Exact Profiles of Greedy Bases under Shared Failures
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25474850-blue.svg)](https://doi.org/10.5281/zenodo.25474850) · Originally published 2026-12-21 ([10.5281/zenodo.25474851](https://doi.org/10.5281/zenodo.25474851))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/shared-failure-bases/main.pdf) · [TeX source](main.tex)
