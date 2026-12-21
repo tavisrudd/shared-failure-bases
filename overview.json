@@ -2,7 +2,7 @@
   "context": "A single greedy forest uses at most three edges on four vertices. If a failure can remove several edges at once, which original records must we keep to reproduce every possible answer? The [four-vertex example](result:sf-gap) needs seven.",
   "figure": {
     "title": "Which record enters?",
-    "text": "Fail either color. Watch the intact tree disappear and identify the previously rejected edge that now joins two components. The numbers are original record IDs."
+    "text": "Compare the intact tree with each surviving forest. Which edge replaces record 5 when B fails? The numbers are original record IDs."
   },
   "results": [
     [
