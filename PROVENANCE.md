@@ -1,7 +1,7 @@
 # Export provenance
 
 - Public repository: `https://github.com/tavisrudd/shared-failure-bases`
-- Exported-content SHA-256: `745a14966732876b785deb376c612e04c98b510c15e12da3099111861072fa26`
+- Exported-content SHA-256: `b5f68bc51aebbb0b31295ce2dd512e7c79322d4058ea960b0ab8c76c18d65e4b`
 - Export method: deterministic, content-addressed source materialization.
 - File hashes are recorded in `export-manifest.json`; the public Git commit is the repository's own `git rev-parse HEAD`.
 not part of this public provenance record.

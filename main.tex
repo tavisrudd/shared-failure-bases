@@ -112,6 +112,45 @@ one unit less can make the choice of order hard. We then ask how
 much a forest can require when only the color class sizes are fixed,
 and how to store the answers for one given order.
 
+\subsection*{Classical context and related literature}
+The forest scan above is Kruskal's greedy algorithm~\cite{Kruskal1956}
+for graphic matroids, and Section~\ref{sec:profile} passes to linear
+matroids over $\mathbb{Q}$. The characterization of matroids by the
+optimality of the greedy algorithm is due to Rado~\cite{Rado1957} and
+Edmonds~\cite{Edmonds1971}; see Oxley~\cite{Oxley2011} for standard
+background on linear and graphic matroids. Here one fixed priority order
+governs every surviving submatroid at once, and we study the exact
+multiplicity profile of the union $H$ across all bounded label failures.
+
+Our polynomial-lift proof of Theorem~\ref{sf-profile} sits in the
+algebraic lineage of Bollob\'as's two-families
+theorem~\cite{Bollobas1965} and Lov\'asz's exterior-algebra
+generalization to matroids~\cite{Lovasz1977}. In parameterized
+algorithms, Marx~\cite{Marx2009} brought representative sets for linear
+matroids into fixed-parameter algorithm design, and Fomin, Lokshtanov,
+Panolan and Saurabh~\cite{FLPS} gave efficient algorithms for weighted
+representative families. Rather than compressing a fixed input to
+preserve feasible extensions, we characterize all profiles attainable
+over choices of copies, label assignments and a common order.
+
+In graph algorithms, minimum spanning tree sensitivity analysis
+studies how single-edge perturbations alter an
+MST~\cite{Tarjan1982,Pettie2015}, and offline dynamic MST algorithms
+maintain forests across known update sequences~\cite{Eppstein};
+Section~\ref{sec:snapshot} adapts Eppstein's contraction method to
+shared-label failures. Fault-tolerant spanners~\cite{CLPR2010} and
+vertex-failure connectivity oracles~\cite{DuanPettie2020} address
+subgraphs and data structures surviving bounded vertex or edge faults,
+while shared-risk resource group (SRRG) models capture correlated
+failures in which one fault disables a group of edges~\cite{CDPRV2007}.
+Closest to our extremal bounds, Sorkin, Steger and Zenklusen~\cite{SSZ}
+bound the union of MSTs over induced subgraphs after vertex deletions;
+Section~\ref{sec:profile} contrasts that setting with shared labels and
+type profiles. The explicit edge-disjoint spanning tree packings used
+for simple-graph sharpness in Appendix~\ref{sec:graphic-simple} are
+elementary instances of the classical tree-packing framework of
+Tutte~\cite{Tutte1961} and Nash-Williams~\cite{NashWilliams1961}.
+
 \section{The attainable profiles}\label{sec:profile}
 A catalogue has finitely many types $i$, each with a rational vector
 $x_i$ in a common finite-dimensional space, mandatory labels
@@ -651,7 +690,9 @@ criterion gives the stated optimum.
 \section{Simple graphs with large color classes}\label{sec:graphic-simple}
 \ReaderPartOf{sf-graphic}
 For the simple-graph construction promised after
-Theorem~\ref{sf-graphic}, two elementary packings suffice. A complete
+Theorem~\ref{sf-graphic}, two elementary packings suffice (cf.\ the
+general edge-disjoint spanning tree criteria of Tutte~\cite{Tutte1961}
+and Nash-Williams~\cite{NashWilliams1961}). A complete
 graph on at least $2B$ vertices has $B$ edge-disjoint spanning trees.
 Pair $2B$ vertices. The tree indexed by a pair uses that pair edge
 and a perfect matching from that pair to each other pair. Between
@@ -759,18 +800,61 @@ original priority, compact references to $H$, and free the input and
 working storage.
 
 \input{disclosure}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{Bollobas1965} B. Bollob\'as.
+\href{https://doi.org/10.1007/BF01904851}{On generalized graphs}.
+\emph{Acta Mathematica Academiae Scientiarum Hungaricae} 16 (1965), pp.~447--452.
+\bibitem{CLPR2010} S. Chechik, M. Langberg, D. Peleg and L. Roditty.
+\href{https://doi.org/10.1137/090758039}{Fault tolerant spanners for general graphs}.
+\emph{SIAM Journal on Computing} 39(7) (2010), pp.~3403--3423.
+\bibitem{CDPRV2007} D. Coudert, P. Datta, S. P\'erennes, H. Rivano and M.-E. Voge.
+\href{https://doi.org/10.1142/S0129626407002958}{Shared risk resource group: complexity and approximability issues}.
+\emph{Parallel Processing Letters} 17(2) (2007), pp.~169--184.
+\bibitem{DuanPettie2020} R. Duan and S. Pettie.
+\href{https://doi.org/10.1137/17M1146610}{Connectivity oracles for graphs subject to vertex failures}.
+\emph{SIAM Journal on Computing} 49(6) (2020), pp.~1363--1396.
+\bibitem{Edmonds1971} J. Edmonds.
+\href{https://doi.org/10.1007/BF01584082}{Matroids and the greedy algorithm}.
+\emph{Mathematical Programming} 1 (1971), pp.~127--136.
 \bibitem{Eppstein} D. Eppstein.
 \href{https://ics.uci.edu/~eppstein/pubs/Epp-TR-92-04.pdf}{Offline algorithms for dynamic minimum spanning tree problems}.
 Technical Report 92-04, University of California, Irvine, 1992.
 \bibitem{FLPS} F. V. Fomin, D. Lokshtanov, F. Panolan and S. Saurabh.
-Efficient computation of representative sets with applications in parameterized and exact algorithms.
+\href{https://doi.org/10.1145/2886094}{Efficient computation of representative families with applications in parameterized and exact algorithms}.
+\emph{Journal of the ACM} 63(4) (2016), Art.~29, pp.~29:1--29:60;
 \href{https://arxiv.org/abs/1304.4626v4}{arXiv:1304.4626v4}.
 \bibitem{Karp} R. M. Karp.
 \href{https://doi.org/10.1007/978-1-4684-2001-2_9}{Reducibility among combinatorial problems}.
 In \emph{Complexity of Computer Computations}, 1972, pp.~85--103.
+\bibitem{Kruskal1956} J. B. Kruskal.
+\href{https://doi.org/10.1090/S0002-9939-1956-0078686-7}{On the shortest spanning subtree of a graph and the traveling salesman problem}.
+\emph{Proceedings of the American Mathematical Society} 7(1) (1956), pp.~48--50.
+\bibitem{Lovasz1977} L. Lov\'asz.
+Flats in matroids and geometric graphs.
+In \emph{Combinatorial Surveys: Proceedings of the Sixth British Combinatorial Conference},
+Academic Press, London, 1977, pp.~45--86.
+\bibitem{Marx2009} D. Marx.
+\href{https://doi.org/10.1016/j.tcs.2009.07.027}{A parameterized view on matroid optimization problems}.
+\emph{Theoretical Computer Science} 410(44) (2009), pp.~4471--4479.
+\bibitem{NashWilliams1961} C. St. J. A. Nash-Williams.
+\href{https://doi.org/10.1112/jlms/s1-36.1.445}{Edge-disjoint spanning trees of finite graphs}.
+\emph{Journal of the London Mathematical Society} 36 (1961), pp.~445--450.
+\bibitem{Oxley2011} J. Oxley.
+\emph{Matroid Theory}, 2nd ed., Oxford University Press, Oxford, 2011.
+\bibitem{Pettie2015} S. Pettie.
+\href{https://doi.org/10.7155/jgaa.00365}{Sensitivity analysis of minimum spanning trees in sub-inverse-Ackermann time}.
+\emph{Journal of Graph Algorithms and Applications} 19(1) (2015), pp.~375--391.
+\bibitem{Rado1957} R. Rado.
+\href{https://doi.org/10.1112/plms/s3-7.1.300}{Note on independence functions}.
+\emph{Proceedings of the London Mathematical Society} (3) 7(1) (1957), pp.~300--320.
 \bibitem{SSZ} G. B. Sorkin, A. Steger and R. Zenklusen.
-A tight bound on the collection of edges in MSTs of induced subgraphs.
+A tight bound on the collection of edges in MSTs of induced subgraphs (2007).
 \href{https://arxiv.org/abs/0705.2439v1}{arXiv:0705.2439v1}.
+\bibitem{Tarjan1982} R. E. Tarjan.
+\href{https://doi.org/10.1016/0020-0190(82)90137-5}{Sensitivity analysis of minimum spanning trees and shortest path trees}.
+\emph{Information Processing Letters} 14(1) (1982), pp.~30--33.
+\bibitem{Tutte1961} W. T. Tutte.
+\href{https://doi.org/10.1112/jlms/s1-36.1.221}{On the problem of decomposing a graph into $n$ connected factors}.
+\emph{Journal of the London Mathematical Society} 36 (1961), pp.~221--230.
 \end{thebibliography}
 \end{document}
