@@ -1,5 +1,5 @@
 {
-  "content_sha256": "ffc074123fca5b8d8b94f134fc9cc33fae3d11b4bfb189140b9aa75b7a905197",
+  "content_sha256": "e3887518c15a789e6cc4277c374e28a0402ce9270599bd5407070641ef4e5ae4",
   "excluded_path_count": 2,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "724742fccb034b4c23661532884fbd1922ca50ada5b86e46fa8e1e4be5a1e1ed",
+      "sha256": "482c93df895de8867835be8d17eeff6ed95937af2fbc4bbad917c09bd0356bdf",
       "source_blob": null
     },
     {
@@ -209,13 +209,13 @@
       "source_blob": "f579fe8008e64dac4b4eb6442f237957059a728b"
     },
     {
-      "bytes": 1142,
+      "bytes": 1062,
       "mode": "100644",
       "path": "verification/imported-sources.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "863096bae3084f6445dce72cc8d34e58b06add65f8c1e153d2841b802f8df725",
-      "source_blob": "9c082f9a6220ced731925a5e3419f530d46a265d"
+      "sha256": "cb58709ec778f8a61dc594cdcad885288dd1178cc780d38768a637eaf512b457",
+      "source_blob": "b116f3f36ad2db33d4a4478dc20c082a5c838894"
     }
   ],
   "github": "tavisrudd/shared-failure-bases",

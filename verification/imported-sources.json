@@ -18,7 +18,6 @@
           "matched": "Ignore orientation, suppress repeats, force vertices with loops and remove isolates. The remaining nontrivial instance is simple."
         }
       ],
-      "read_depth": "Partial. Definitions and Main Theorem list, pp. 93–94.",
       "sha256": "778c8b3507620a68154bc74b29810e0de6d2c4dd7ee5d24b84c7e7ba61404b81"
     }
   }
